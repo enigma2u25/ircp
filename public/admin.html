@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0}
+.header{background:#176431;color:white;padding:15px}
+.container{width:90%;margin:auto;margin-top:20px}
+table{width:100%;background:white;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #ddd}
+th{background:#176431;color:white}
+</style>
+</head>
+<body>
+<div class="header"><h2>ICPA Admin Dashboard</h2></div>
+<div class="container">
+<canvas id="plantChart"></canvas>
+<table>
+<thead>
+<tr><th>Name</th><th>Email</th><th>Phone</th><th>Plant</th><th>Shift</th></tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<script>
+let registrations=[]
+async function load(){
+const res=await fetch("/api/signups")
+registrations=await res.json()
+render()
+}
+function render(){
+const tbody=document.getElementById("tbody")
+tbody.innerHTML=""
+let assembly=0, stamping=0
+registrations.forEach(r=>{
+tbody.innerHTML+=`<tr><td>${r.name}</td><td>${r.email}</td><td>${r.phone}</td><td>${r.plant}</td><td>${r.shift}</td></tr>`
+if(r.plant==="Chicago Assembly Plant") assembly++
+if(r.plant==="Chicago Stamping Plant") stamping++
+})
+new Chart(document.getElementById("plantChart"),{
+type:"pie",
+data:{labels:["Assembly","Stamping"],datasets:[{data:[assembly,stamping]}]}
+})
+}
+load()
+</script>
+</body>
+</html>

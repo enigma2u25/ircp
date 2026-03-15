@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;display:flex;align-items:center;justify-content:center;height:100vh}
+.card{background:white;padding:30px;width:300px;text-align:center}
+button{background:#176431;color:white;border:none;padding:10px;width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Admin Login</h2>
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+<script>
+async function login(){
+const res=await fetch("/admin-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password.value})})
+const data=await res.json()
+if(data.success){location="admin.html"}else{alert("Incorrect password")}
+}
+</script>
+</body>
+</html>

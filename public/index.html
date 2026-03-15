@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICPA Pre‑Registration</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8}
+.header{background:#176431;color:white;padding:15px;text-align:center}
+.container{max-width:420px;margin:auto;padding:20px;background:white;margin-top:20px}
+input,select,button{width:100%;padding:14px;margin-top:10px;font-size:16px}
+button{background:#176431;color:white;border:none}
+</style>
+</head>
+<body>
+<div class="header"><h2>ICPA Pre‑Registration</h2></div>
+<div class="container">
+<form id="signupForm">
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+<select id="plant">
+<option value="">Select Plant</option>
+<option>Chicago Assembly Plant</option>
+<option>Chicago Stamping Plant</option>
+</select>
+<select id="shift">
+<option value="">Select Shift</option>
+<option>A-Crew</option>
+<option>B-Crew</option>
+<option>C-Crew</option>
+</select>
+<button type="submit">Sign Up</button>
+</form>
+</div>
+<script>
+document.getElementById("signupForm").addEventListener("submit",async e=>{
+e.preventDefault()
+const data={
+name:name.value,
+email:email.value,
+phone:phone.value,
+plant:plant.value,
+shift:shift.value
+}
+await fetch("/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+alert("Registration submitted")
+})
+</script>
+</body>
+</html>
